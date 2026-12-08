@@ -11,7 +11,10 @@
 
 ## 2. Descrição do problema e da metaheurística
 
-
+O Problema do Caixeiro Viajante (TSP, na sigla em inglês) consiste em encontrar a rota mais curta ou barata possível para visitar um conjunto de cidades exatamente uma vez cada e retornar ao ponto de partida.
+Apesar de simples de enunciar, ele é um problema clássico de otimização combinatória computacionalmente difícil (NP-difícil), pois o número de rotas possíveis cresce fatorialmente conforme o número de cidades aumenta.
+A Iterated Local Search (ILS) — ou Busca Local Iterada — é uma meta-heurística projetada especificamente para superar a principal limitação de métodos de busca local pura (como o 2-opt): ficar preso em ótimos locais de baixa qualidade.
+Em vez de reiniciar a busca do zero a cada iteração (como faz o multi-start), a ILS realiza uma caminhada inteligente pelo espaço de ótimos locais, alterando a solução atual apenas o suficiente para escapar de sua bacia de atração, mas preservando boa parte de sua estrutura já otimizada.
 
 ## 3. Método implementado
 
