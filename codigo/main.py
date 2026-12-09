@@ -34,6 +34,6 @@ for nome, otimo in OTIMOS.items():
         "gap_%": (best - otimo) / otimo * 100,
     })
 
-tabela = pd.DataFrame(linhas).round(2)
+tabela = pd.DataFrame(linhas)
 print(tabela)
 tabela.to_csv(os.path.join("codigo","resultados.csv"), index=False)
