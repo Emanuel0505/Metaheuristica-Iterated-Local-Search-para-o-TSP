@@ -37,21 +37,18 @@ O Double-Bridge (ponte dupla) é um movimento específico de 4-opt (troca de 4 a
 
 ### Critério de aceitação
 
-Adota-se **aceitação gulosa estrita (strict improvement)**: a solução candidata `s_candidata` (resultado da busca local 2-opt sobre a solução perturbada) substitui a solução atual `s_atual` **apenas se** `Custo(s_candidata) < Custo(s_atual)`. Caso contrário, `s_atual` é mantida e o contador de iterações sem melhora é incrementado. Não há aceitação de soluções de custo igual nem critério probabilístico (ex.: Metropolis); a diversificação depende exclusivamente da perturbação Double-Bridge.
+Adota-se **aceitação gulosa com igualdade (non-strict improvement)**: a solução candidata `s_candidata` (resultado da busca local 2-opt sobre a solução perturbada) substitui a solução atual `s_atual` se `Custo(s_candidata) <= Custo(s_atual)`. Caso contrário, `s_atual` é mantida. Não há critério probabilístico (ex.: Metropolis); a diversificação depende exclusivamente da perturbação Double-Bridge.
 
 ### Pseudocódigo do ILS
 
-ALGORITMO Iterated_Local_Search_TSP(Cidades, Max_Iteracoes, Sem_Melhora_Max)
+ALGORITMO Iterated_Local_Search_TSP(Cidades, Max_Iteracoes)
     // 1. Geração da solução inicial e primeiro refinamento
     s_0 <- Construir_Solucao_Inicial(Cidades)       // Ex: Nearest Neighbor
     s_atual <- Busca_Local_2opt(s_0)
     s_melhor <- s_atual
     
-    iter <- 0
-    iter_sem_melhora <- 0
-
     // 2. Laço principal da meta-heurística
-    ENQUANTO (iter < Max_Iteracoes) E (iter_sem_melhora < Sem_Melhora_Max) FAÇA
+    PARA iter DE 1 ATÉ Max_Iteracoes FAÇA
         
         // 3. Perturbação: escapa da bacia de atração do ótimo local atual
         s_perturbada <- Perturbacao_Double_Bridge(s_atual)
@@ -59,23 +56,17 @@ ALGORITMO Iterated_Local_Search_TSP(Cidades, Max_Iteracoes, Sem_Melhora_Max)
         // 4. Busca Local: leva a solução perturbada até um novo ótimo local
         s_candidata <- Busca_Local_2opt(s_perturbada)
         
-        // 5. Critério de Aceitação (neste exemplo, aceitação estritamente gulosa/melhora)
-        SE Custo(s_candidata) < Custo(s_atual) ENTÃO
+        // 5. Critério de Aceitação (aceitação gulosa com igualdade)
+        SE Custo(s_candidata) <= Custo(s_atual) ENTÃO
             s_atual <- s_candidata
             
             // Atualiza a melhor solução global encontrada até o momento
             SE Custo(s_atual) < Custo(s_melhor) ENTÃO
                 s_melhor <- s_atual
-                iter_sem_melhora <- 0
-            SENÃO
-                iter_sem_melhora <- iter_sem_melhora + 1
             FIM SE
-        SENÃO
-            iter_sem_melhora <- iter_sem_melhora + 1
         FIM SE
         
-        iter <- iter + 1
-    FIM ENQUANTO
+    FIM PARA
 
     RETORNAR s_melhor
 FIM ALGORITMO
@@ -84,7 +75,7 @@ FIM ALGORITMO
 
 Cada execução tem limite de **500 iterações** e não tem limite de tempo configurado (`TEMPO_MAX = None`). A justificativa para a escolha de 500 iterações e para não usar limite de tempo é baseada em três critérios: 
 1. **Comparabilidade:** todas as execuções recebem o mesmo esforço de busca em número de iterações, de modo que as diferenças entre sementes refletem a aleatoriedade do método e não um orçamento diferente.
-2. **Viabilidade:** cada iteração executa uma busca local 2-opt, cujo custo cresce com o tamanho da instância (cada varredura examina n(n−3)/2 vizinhos). Com 500 iterações, as 40 execuções (4 instâncias × 10 sementes) terminam em tempo razoável na máquina utilizada, inclusive no kroA200, cujo tempo médio por execução foi de 114 segunfos
+2. **Viabilidade:** cada iteração executa uma busca local 2-opt, cujo custo cresce com o tamanho da instância (cada varredura examina n(n−3)/2 vizinhos). Com 500 iterações, as 40 execuções (4 instâncias × 10 sementes) terminam em tempo razoável na máquina utilizada, inclusive no kroA200, cujo tempo médio por execução foi de 114 segundos
 3. **Reprodutibilidade:** um critério por iterações não depende da carga da máquina no momento da execução, ao contrário de um limite por tempo. Com as sementes fixadas, os resultados são exatamente reproduzíveis.
 
 ## 5. Instâncias
