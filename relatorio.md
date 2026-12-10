@@ -27,7 +27,7 @@ O 2-opt é um algoritmo de refinamento de rota cujo objetivo é eliminar cruzame
 
 ### Perturbação: double-bridge
 
-O Double-Bridge (ponte dupla) é um movimento específico de 4-opt (troca de 4 arestas) utilizado como mecanismo de escape quando o 2-opt estagna em um ótimo local. O algoritmo escolhe aleatoriamente quatro arestas distintas da rota, dividindo o ciclo fechado em quatro segmentos contínuos ($A, B, C, D$). Em seguida, reconecta esses blocos sem inverter nenhum deles, alterando a ordem sequencial para:$$A \rightarrow D \rightarrow C \rightarrow B$$
+O Double-Bridge (ponte dupla) é um movimento específico de 4-opt (troca de 4 arestas) utilizado como mecanismo de escape quando o 2-opt estagna em um ótimo local. O algoritmo escolhe aleatoriamente quatro arestas distintas da rota, dividindo o ciclo fechado em quatro segmentos contínuos (A, B, C, D). Em seguida, reconecta esses blocos sem inverter nenhum deles, alterando a ordem sequencial para:A -> D -> C -> B
 
 ### Critério de aceitação
 
