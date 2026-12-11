@@ -57,3 +57,4 @@ tempos variam conforme a máquina e a carga do sistema.
   distâncias euclidianas arredondadas.
 - [`dados/`](dados/): instâncias TSP usadas nos experimentos.
 - [`relatorio.md`](relatorio.md): relatório e parâmetros experimentais.
+- [`slide.pdf`](slide.pdf): Slide para apresentação do trabalho. [slide no canva](https://canva.link/orxxplflgqzyndj)
